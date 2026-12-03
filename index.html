@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atharva Jaiswal | Portfolio</title>
+<style>
+:root{--bg:#06040b;--card:#110c1d;--line:#2a1f45;--p:#a855f7;--p2:#7c3aed;--g:#d4af37;--g2:#f1d98a;--tx:#f5f0fc;--mu:#a79bc2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.7;overflow-x:hidden}
+h1,h2,h3,nav,.btn,.sans{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:inherit;text-decoration:none}
+body.lock{overflow:hidden}
+
+/* ---------- Intro loader ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+#intro.done{transform:translateY(-100%)}
+.mono{font-family:system-ui,sans-serif;font-size:64px;font-weight:200;letter-spacing:12px;color:transparent;background:linear-gradient(90deg,var(--g),var(--g2),var(--p));-webkit-background-clip:text;background-clip:text;animation:mono 1.6s ease forwards;opacity:0}
+@keyframes mono{0%{opacity:0;letter-spacing:40px;filter:blur(10px)}100%{opacity:1;letter-spacing:12px;filter:blur(0)}}
+.bar{width:180px;height:2px;background:#1b1330;margin-top:26px;overflow:hidden;border-radius:2px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--g));animation:load 2s ease forwards}
+@keyframes load{to{width:100%}}
+.il{margin-top:14px;font-family:system-ui,sans-serif;font-size:12px;letter-spacing:5px;color:var(--mu);text-transform:uppercase;opacity:0;animation:fade 1s .6s forwards}
+@keyframes fade{to{opacity:1}}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:rgba(6,4,11,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.2)}
+.logo{font-weight:600;letter-spacing:4px;color:var(--g)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mu)}
+nav a{position:relative;transition:.3s}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--g);transition:.3s}
+nav a:hover{color:var(--g2)}nav a:hover::after{width:100%}
+
+section{padding:100px 6%;max-width:1150px;margin:auto}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:120px;position:relative}
+.bgglow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(circle at 85% 15%,rgba(168,85,247,.2),transparent 40%),
+ radial-gradient(circle at 5% 90%,rgba(212,175,55,.09),transparent 40%)}
+.grid-bg{position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(212,175,55,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.07) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(circle at 60% 50%,#000,transparent 70%);mask-image:radial-gradient(circle at 60% 50%,#000,transparent 70%)}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid rgba(212,175,55,.4);border-radius:999px;color:var(--g2);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-family:system-ui,sans-serif}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.08;margin:22px 0 18px;font-weight:700;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),var(--g2),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:system-ui,sans-serif;font-size:20px;color:var(--g2);min-height:32px;margin-bottom:14px}
+.role b{border-right:2px solid var(--g);padding-right:4px;font-weight:500;animation:blink .8s infinite}
+@keyframes blink{50%{border-color:transparent}}
+.lead{color:var(--mu);font-size:18px;max-width:520px}
+.btns{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
+
+/* classy buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 32px;border-radius:999px;font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:500;overflow:hidden;transition:.35s;cursor:pointer}
+.btn span{transition:.35s}
+.btn:hover span{transform:translateX(5px)}
+.btn.gold{background:linear-gradient(120deg,#b8902a,var(--g2),#b8902a);color:#1a1205;box-shadow:0 8px 30px rgba(212,175,55,.25)}
+.btn.line{border:1px solid rgba(212,175,55,.6);color:var(--g2);background:rgba(212,175,55,.04)}
+.btn.line:hover{background:rgba(212,175,55,.12);box-shadow:0 0 30px rgba(212,175,55,.22)}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:.7s}
+.btn:hover::after{left:140%}
+.btn:hover{transform:translateY(-3px)}
+
+.stats{display:flex;gap:34px;margin-top:46px;font-family:system-ui,sans-serif}
+.stats div b{display:block;font-size:28px;color:var(--g2);font-weight:600}
+.stats div small{color:var(--mu);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+
+/* hero graphic */
+.art{position:relative;height:440px;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(212,175,55,.35)}
+.r1{width:380px;height:380px;animation:spin 28s linear infinite;border-style:dashed}
+.r2{width:300px;height:300px;border-color:rgba(168,85,247,.45);animation:spin 18s linear infinite reverse}
+.ring i{position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 16px var(--g)}
+.r2 i{background:var(--p);box-shadow:0 0 16px var(--p)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb{position:absolute;border-radius:50%;filter:blur(50px)}
+.o1{width:200px;height:200px;background:rgba(168,85,247,.45);top:10%;right:5%;animation:float 7s ease-in-out infinite}
+.o2{width:160px;height:160px;background:rgba(212,175,55,.3);bottom:8%;left:5%;animation:float 9s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-26px)}}
+.code{position:relative;width:290px;background:rgba(17,12,29,.85);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:16px 18px;backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(168,85,247,.2);animation:float 6s ease-in-out infinite;font-family:'Courier New',monospace;font-size:13px;line-height:1.8}
+.dots{display:flex;gap:6px;margin-bottom:10px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a2c5c}.dots i:first-child{background:var(--g)}
+.k{color:var(--p)}.s{color:var(--g2)}.c{color:#6b5d8a}
+.fchip{position:absolute;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid rgba(212,175,55,.4);color:var(--g2);font-family:system-ui,sans-serif;font-size:12px;letter-spacing:1px;animation:float 5s ease-in-out infinite}
+.f1{top:12%;left:2%}.f2{bottom:14%;right:0;animation-delay:1s}.f3{top:46%;right:-4%;animation-delay:2s}
+
+/* ---------- Sections ---------- */
+.eyebrow{color:var(--g);letter-spacing:5px;font-size:12px;text-transform:uppercase;font-family:system-ui,sans-serif}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 16px;line-height:1.15}
+h2 em{font-style:normal;color:var(--g2)}
+.rule{width:70px;height:2px;background:linear-gradient(90deg,var(--g),var(--p));margin-bottom:34px}
+
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:start}
+.about p{color:var(--mu);font-size:17px;margin-bottom:16px}
+.about p strong{color:var(--g2);font-weight:normal}
+.facts{display:grid;gap:14px}
+.fact{padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#17102a,var(--card));font-family:system-ui,sans-serif;transition:.3s}
+.fact:hover{border-color:var(--g);transform:translateX(6px)}
+.fact small{color:var(--g);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+.fact div{margin-top:4px;font-size:16px}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:10px 20px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card);font-family:system-ui,sans-serif;transition:.3s}
+.chip:hover{border-color:var(--g);color:var(--g2);transform:translateY(-3px)}
+
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px}
+.pcard{display:block;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#17102a,var(--card));border:1px solid var(--line);transition:.4s;position:relative}
+.pcard:hover{border-color:var(--g);transform:translateY(-8px);box-shadow:0 20px 50px rgba(212,175,55,.14)}
+.shot{position:relative;height:190px;overflow:hidden;background:linear-gradient(135deg,#2a1650,#0b0714)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.6s}
+.shot svg{width:100%;height:100%;display:block;transition:.6s}
+.pcard:hover .shot svg{transform:scale(1.07)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--card),transparent 60%)}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:200;color:rgba(212,175,55,.5);font-family:system-ui,sans-serif;letter-spacing:4px}
+.pbody{padding:6px 24px 24px}
+.num{color:var(--g);font-size:12px;letter-spacing:3px;font-family:system-ui,sans-serif}
+.pbody h3{font-size:1.3rem;margin:4px 0 6px}
+.pbody p{color:var(--mu);font-size:15px;margin-bottom:14px}
+.go{color:var(--g2);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-family:system-ui,sans-serif}
+.go span{display:inline-block;transition:.3s}
+.pcard:hover .go span{transform:translate(4px,-4px)}
+
+/* contact */
+.cbox{text-align:center;padding:70px 6%;border:1px solid rgba(212,175,55,.3);border-radius:26px;background:radial-gradient(circle at 50% 0%,rgba(168,85,247,.18),transparent 60%),linear-gradient(160deg,#17102a,var(--card))}
+.cbox p{color:var(--mu);max-width:520px;margin:0 auto 30px;font-size:17px}
+.cbox .btns{justify-content:center}
+footer{text-align:center;padding:34px;color:var(--mu);border-top:1px solid rgba(212,175,55,.2);font-size:13px;letter-spacing:1px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero-in>*{opacity:0;transform:translateY(30px);animation:up .9s forwards}
+.hero-in>*:nth-child(1){animation-delay:2.3s}.hero-in>*:nth-child(2){animation-delay:2.45s}.hero-in>*:nth-child(3){animation-delay:2.6s}.hero-in>*:nth-child(4){animation-delay:2.75s}.hero-in>*:nth-child(5){animation-delay:2.9s}.hero-in>*:nth-child(6){animation-delay:3.05s}
+.art{opacity:0;animation:fade 1.4s 2.5s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+@media(max-width:860px){
+ nav ul{display:none}
+ .hero,.about{grid-template-columns:1fr}
+ .art{height:380px;transform:scale(.85)}
+ section{padding:80px 6%}
+ .stats{gap:22px}
+}
+</style>
+</head>
+<body class="lock">
+
+<div id="intro">
+  <div class="mono">AJ</div>
+  <div class="bar"><i></i></div>
+  <div class="il">Atharva Jaiswal</div>
+</div>
+<div class="bgglow"></div>
+
+<nav>
+  <div class="logo">AJ</div>
+  <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="grid-bg"></div>
+  <div class="hero-in">
+    <div class="tag">Available for opportunities</div>
+    <h1>Designing &amp; building <em>elegant</em> digital experiences.</h1>
+    <div class="role"><b id="typed"></b></div>
+    <p class="lead">I’m Atharva Jaiswal, an Information Technology student who turns ideas into polished, live web projects with clean code and refined design.</p>
+    <div class="btns">
+      <a class="btn gold" href="#projects">View Projects <span>→</span></a>
+      <a class="btn line" href="#contact">Contact Me <span>→</span></a>
+    </div>
+    <div class="stats">
+      <div><b>5+</b><small>Live Projects</small></div>
+      <div><b>B.Tech</b><small>IT · 2nd Year</small></div>
+      <div><b>100%</b><small>Passion</small></div>
+    </div>
+  </div>
+  <div class="art">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="ring r1"><i></i></div>
+    <div class="ring r2"><i></i></div>
+    <div class="code">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div><span class="k">const</span> developer = {</div>
+      <div>&nbsp;&nbsp;name: <span class="s">"Atharva"</span>,</div>
+      <div>&nbsp;&nbsp;stack: <span class="s">"Web"</span>,</div>
+      <div>&nbsp;&nbsp;goal: <span class="s">"Build &amp; Ship"</span></div>
+      <div>};</div>
+      <div class="c">// always learning</div>
+    </div>
+    <div class="fchip f1">HTML · CSS</div>
+    <div class="fchip f2">JavaScript</div>
+    <div class="fchip f3">Live Deploys</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="rv">
+    <div class="eyebrow">About</div>
+    <h2>Where creativity meets <em>code</em></h2>
+    <div class="rule"></div>
+  </div>
+  <div class="about rv">
+    <div>
+      <p>I’m <strong>Atharva Jaiswal</strong>, a B.Tech second-year student in <strong>Information Technology</strong> with a strong interest in web development and problem solving.</p>
+      <p>I like turning simple ideas into useful products, from a calculator and a game to a bakery storefront and a medical desk app. Each one is built, deployed and live, because I believe a project only counts when people can actually use it.</p>
+      <p>I care about clean structure, smooth interaction and a premium finish. I’m always learning, always building, and always looking for the next challenge to grow through.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><small>Education</small><div>B.Tech, Information Technology</div></div>
+      <div class="fact"><small>Focus</small><div>Front-end &amp; web applications</div></div>
+      <div class="fact"><small>Approach</small><div>Build it, deploy it, improve it</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="rv">
+    <div class="eyebrow">Expertise</div>
+    <h2>Skills &amp; <em>technologies</em></h2>
+    <div class="rule"></div>
+    <div class="chips">
+      <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+      <span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">Git &amp; GitHub</span><span class="chip">SQL</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="rv">
+    <div class="eyebrow">Portfolio</div>
+    <h2>Selected <em>projects</em></h2>
+    <div class="rule"></div>
+  </div>
+  <div class="pgrid" id="pg"></div>
+</section>
+
+<section id="contact">
+  <div class="cbox rv">
+    <div class="eyebrow">Contact</div>
+    <h2>Let’s build something <em>exceptional</em></h2>
+    <div class="rule" style="margin:14px auto 24px"></div>
+    <p>Have an opportunity, a project idea or just want to say hello? My inbox is always open.</p>
+    <div class="btns">
+      <a class="btn gold" href="mailto:youremail@example.com">Email Me <span>→</span></a>
+      <a class="btn line" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+      <a class="btn line" href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 ATHARVA JAISWAL · ALL RIGHTS RESERVED</footer>
+
+<script>
+// Intro
+setTimeout(()=>{document.getElementById('intro').classList.add('done');document.body.classList.remove('lock')},2300);
+
+// Typing effect
+const roles=['IT Student','Web Developer','Problem Solver','Creative Builder'];
+let ri=0,ci=0,del=false;const t=document.getElementById('typed');
+(function type(){
+  const w=roles[ri];
+  t.textContent=w.slice(0,ci);
+  if(!del&&ci===w.length){del=true;return setTimeout(type,1400)}
+  if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+  ci+=del?-1:1;setTimeout(type,del?45:90);
+})();
+
+// Projects
+const projects=[
+  {n:'Calculator',d:'A sleek calculator for everyday arithmetic.',u:'https://calculator-khaki-ten-67.vercel.app'},
+  {n:'Tic Tac Toe Game',d:'Classic two-player game with win and draw detection.',u:'https://tic-tac-toe-00.vercel.app'},
+  {n:'ID Card Generator',d:'Fill in your details and get an ID card instantly.',u:'https://id-card-generator-0012.netlify.app/'},
+  {n:'Mithaas Bakery',d:'An inviting bakery website showcasing sweets and treats.',u:'https://mithaas-bakery01.vercel.app'},
+  {n:'Medidesk',d:'A clean medical desk management web app.',u:'https://medidesk-three.vercel.app'}
+];
+const G='#d4af37',G2='#f1d98a',P='#a855f7',P2='#7c3aed';
+const W=(inner)=>'<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G2+'"/><stop offset="1" stop-color="'+G+'"/></linearGradient><linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+P+'"/><stop offset="1" stop-color="'+P2+'"/></linearGradient></defs><circle cx="330" cy="30" r="70" fill="'+P+'" opacity=".18"/><circle cx="60" cy="170" r="60" fill="'+G+'" opacity=".12"/>'+inner+'</svg>';
+const art=[
+ // Calculator
+ W('<rect x="140" y="18" width="120" height="158" rx="16" fill="#120c20" stroke="url(#gg)" stroke-width="2"/><rect x="152" y="30" width="96" height="30" rx="7" fill="#06040b" stroke="'+P+'" stroke-opacity=".6"/><text x="240" y="52" text-anchor="end" font-family="monospace" font-size="18" fill="'+G2+'">3,14.5</text>'+
+  [0,1,2,3].map(r=>[0,1,2,3].map(c=>'<rect x="'+(152+c*24.5)+'" y="'+(72+r*25)+'" width="21" height="20" rx="5" fill="'+(c===3?'url(#gg)':(r===0&&c===0?'url(#pp)':'#2a1f45'))+'"/>').join('')).join('')),
+ // Tic tac toe
+ W('<g stroke="url(#gg)" stroke-width="4" stroke-linecap="round"><path d="M167 30V160M233 30V160M120 73H280M120 117H280"/></g><g stroke="'+P+'" stroke-width="6" stroke-linecap="round"><path d="M132 40l24 24M156 40l-24 24"/><path d="M178 126l24 24M202 126l-24 24"/><path d="M244 40l24 24M268 40l-24 24"/></g><g fill="none" stroke="'+G2+'" stroke-width="6"><circle cx="200" cy="95" r="13"/><circle cx="144" cy="138" r="13"/><circle cx="256" cy="138" r="13"/></g>'),
+ // ID card
+ W('<rect x="110" y="30" width="180" height="120" rx="14" fill="#120c20" stroke="url(#gg)" stroke-width="2"/><rect x="110" y="30" width="180" height="26" rx="14" fill="url(#pp)"/><rect x="110" y="44" width="180" height="12" fill="url(#pp)"/><text x="122" y="48" font-family="sans-serif" font-size="11" fill="#fff" letter-spacing="2">ID CARD</text><circle cx="148" cy="94" r="22" fill="url(#gg)"/><circle cx="148" cy="88" r="7" fill="#120c20"/><path d="M134 108a14 12 0 0 1 28 0z" fill="#120c20"/><rect x="182" y="78" width="90" height="8" rx="4" fill="'+G2+'"/><rect x="182" y="94" width="68" height="6" rx="3" fill="'+P+'" opacity=".7"/><rect x="182" y="108" width="78" height="6" rx="3" fill="#a79bc2" opacity=".5"/><g fill="'+G+'">'+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(i=>'<rect x="'+(124+i*6.5)+'" y="130" width="'+(i%3===0?3:1.6)+'" height="12"/>').join('')+'</g>'),
+ // Bakery cupcake
+ W('<path d="M150 108h100l-14 58a8 8 0 0 1-8 6h-56a8 8 0 0 1-8-6z" fill="url(#pp)" stroke="'+G+'" stroke-width="1.5"/><g stroke="'+G2+'" stroke-opacity=".5" stroke-width="2"><path d="M172 112l6 58M200 112v60M228 112l-6 58"/></g><circle cx="200" cy="92" r="46" fill="url(#gg)"/><circle cx="168" cy="96" r="24" fill="'+G2+'"/><circle cx="232" cy="96" r="24" fill="'+G2+'"/><circle cx="200" cy="70" r="26" fill="#fff6d6"/><circle cx="200" cy="48" r="14" fill="#f1d98a"/><circle cx="200" cy="30" r="9" fill="#c0392b"/><path d="M200 22q6-12 14-12" stroke="#7bb26a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="'+G2+'"><path d="M92 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M308 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>'),
+ // Medidesk
+ W('<rect x="128" y="22" width="144" height="150" rx="14" fill="#120c20" stroke="url(#gg)" stroke-width="2"/><rect x="172" y="12" width="56" height="20" rx="8" fill="url(#pp)"/><circle cx="200" cy="74" r="26" fill="url(#gg)"/><path d="M200 60v28M186 74h28" stroke="#120c20" stroke-width="7" stroke-linecap="round"/><path d="M142 132h30l8-16 12 32 10-24 6 8h42" fill="none" stroke="'+P+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="148" y="154" width="70" height="6" rx="3" fill="'+G2+'" opacity=".6"/>')
+];
+const pg=document.getElementById('pg');
+projects.forEach((p,i)=>{
+  const a=document.createElement('a');
+  a.className='pcard rv';a.href=p.u;a.target='_blank';a.rel='noopener noreferrer';
+  a.innerHTML='<div class="shot">'+art[i]+'</div>'+
+   '<div class="pbody"><div class="num">0'+(i+1)+'</div><h3>'+p.n+'</h3><p>'+p.d+'</p><span class="go">View Live <span>↗</span></span></div>';
+  pg.appendChild(a);
+});
+
+// Scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>io.observe(el));
+</script>
+</body>
+</html>
